@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suntik Sosmed Anime</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <span class="menu-btn" onclick="toggleMenu()">☰</span>
+  <span class="top-title">Suntik Sosmed MinnStore</span>
+</div>
+
+<!-- SIDEBAR -->
+<div id="sidebar" class="sidebar">
+  <h3>👑 Pembuat</h3>
+  <a href="https://whatsapp.com/channel/0029VbBaEg5EFeXtZ6eiiH0d" target="_blank">📢 Saluran Pembuat</a>
+  <a href="https://discord.gg/dTPgV9Ypqz" target="_blank">💬 Discord Pembuat</a>
+</div>
+<div id="overlay" onclick="toggleMenu()"></div>
+
+<div class="container">
+
+  <div class="saldo-box">
+    💎 Saldo Anda: <span id="saldo">Rp0</span>
+  </div>
+
+  <h1>🌸 Suntik Sosmed MinnStore</h1>
+
+  <!-- ORDER -->
+  <div class="card">
+    <select id="layanan">
+      <option value="">Pilih Layanan</option>
+      <option value="tiktok">TikTok</option>
+      <option value="youtube">YouTube</option>
+      <option value="instagram">Instagram</option>
+      <option value="discord">Discord</option>
+    </select>
+
+    <select id="paket">
+      <option value="">Pilih Paket</option>
+    </select>
+
+    <input type="text" id="link" placeholder="Link / Username">
+    <input type="number" id="jumlah" placeholder="Jumlah">
+
+    <div class="info">
+      <p id="harga">Harga: Rp0</p>
+      <p id="max">Max: -</p>
+    </div>
+
+    <button onclick="buatOrder()">Order Sekarang</button>
+  </div>
+
+  <!-- DEPOSIT -->
+  <div class="card">
+    <h2>💰 Deposit</h2>
+    <input type="number" id="deposit" placeholder="Minimal 1">
+
+    <div class="payment">
+      <button onclick="pilihBayar('DANA')">DANA</button>
+      <button onclick="pilihBayar('GOPAY')">GOPAY</button>
+      <button onclick="pilihBayar('QRIS')">QRIS</button>
+    </div>
+
+    <div id="payment-info" class="payment-info"></div>
+
+    <input type="file" id="bukti" accept="image/*" capture="environment">
+
+    <button onclick="depositNow()">Deposit Sekarang</button>
+    <button onclick="sudahTransfer()">Saya Sudah Transfer</button>
+  </div>
+
+  <!-- RIWAYAT -->
+  <div class="card">
+    <h2>📜 Riwayat</h2>
+    <ul id="riwayat"></ul>
+  </div>
+
+</div>
+
+<!-- URUTAN SCRIPT WAJIB -->
+<script src="api.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
